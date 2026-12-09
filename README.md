@@ -1,199 +1,177 @@
-# Percepções éticas sobre o uso da IA generativa no trabalho criativo
+# Threat or Tool? Creative workers' perceptions of generative AI — RTA audit trail
 
-Repositório de rastreabilidade metodológica do estudo qualitativo sobre percepções éticas de profissionais criativos em relação ao uso de inteligência artificial generativa no trabalho criativo.
+**[English](#english) · [Português](#português)**
 
-## Objetivo do repositório
+---
 
-Este repositório documenta a trilha de auditoria da Análise Temática Reflexiva (Reflexive Thematic Analysis — RTA) aplicada a entrevistas de profissionais criativos sobre o uso de IA generativa.
+## English
 
-O objetivo não é redistribuir o corpus bruto, mas tornar transparente o percurso analítico que levou dos dados qualitativos aos códigos, temas candidatos, temas revisados e subtemas finais usados no artigo.
+This repository is the methodological audit trail of the article:
 
-## Tema do estudo
+> Barreira, R.; Santos, R.; Fernandes, A. A. *Threat or Tool? A Qualitative Study on the Perception of Creative Workers Regarding Automation and Intellectual Property.* Graduate Program in Informatics (PPGI), UNIRIO, 2026.
 
-O estudo investiga como profissionais criativos com visões otimistas e pessimistas divergem na percepção das tensões éticas associadas ao uso da IA generativa no trabalho criativo.
+It documents how the **Reflexive Thematic Analysis (RTA)** (Braun & Clarke) moved from the interviews to codes, candidate themes, revised themes and the five final subthemes. **It does not redistribute the interview transcripts** (see [Ethics](#ethics)).
 
-As dimensões analíticas centrais são:
+### Study at a glance
 
-- IA como apoio ao trabalho criativo;
-- autoria e autenticidade em risco;
-- controle humano sobre a IA;
-- confiança limitada nas respostas da IA;
-- medo de substituição e desvalorização profissional.
+| | |
+|---|---|
+| **Research question** | How do creative professionals with optimistic and pessimistic views differ in how they perceive the ethical tensions of using generative AI in creative work? |
+| **Corpus** | *creatives* subset of the public [AnthropicInterviewer](https://huggingface.co/datasets/Anthropic/AnthropicInterviewer) dataset (Handa et al., 2025): 125 interviews |
+| **Method** | Reflexive Thematic Analysis, "Big Q" qualitative paradigm, six recursive phases |
+| **Central theme** | Ethical perceptions of generative AI use in creative work |
+| **Comparative axis** | Optimistic, pessimistic and ambivalent views of AI |
 
-## Pergunta de pesquisa
+**Final subthemes**
 
-**Como profissionais criativos com visões otimistas e pessimistas divergem na percepção das tensões éticas associadas ao uso da IA generativa no trabalho criativo?**
+1. S1 — AI as support for creative work
+2. S2 — Authorship and authenticity at risk
+3. S3 — Human control over AI
+4. S4 — Limited trust in AI responses
+5. S5 — Fear of replacement and professional devaluation
 
-## Corpus
+### Audit trail: RTA phase → file
 
-O corpus original deriva da base pública **AnthropicInterviewer**, associada ao estudo:
+All files are in `data/processed/`. Column names and content are in Portuguese.
 
-> *Introducing Anthropic Interviewer: What 1,250 professionals told us about working with AI*.
+| RTA phase | File | What it records |
+|---|---|---|
+| Comparison groups | `tabela_comparativa_otimistas_pessimistas.csv` | Number of optimistic, pessimistic and ambivalent interviews in each category of five descriptive dimensions (semicolon-separated) |
+| 2. Initial coding | `livro_codigos_inicial.xlsx` | 20 initial codes, each with an operational definition, provisional code family, related ethical tension and suggested orientation (optimistic, pessimistic, ambivalent or neutral) |
+| 3. Candidate themes | `matriz_codigos_temas_creatives.xlsx` | Links each code to the candidate themes T1–T7 (main or secondary role), with descriptive counts of occurrences and of distinct interviews, in total and by interview orientation |
+| 4. Theme review | `matriz_fusao_rebaixamento_temas.xlsx` | Decision for each candidate theme T0–T7 (kept, merged, split or demoted) and its justification |
+| 4. Refined thematic map | `mapa_analitico_refinado.xlsx` | Central theme, comparative axis and subthemes after review |
+| 5. Defining and naming | `sintese_subtemas_finais.xlsx` | Final subthemes, analytical type, underlying latent belief and role in the narrative |
 
-A base completa contém entrevistas com diferentes grupos profissionais. Este estudo analisa apenas o recorte referente aos **profissionais criativos**.
+The counts in the code–theme matrix are **descriptive**: they help locate patterns in the corpus but do not measure the importance of a theme, which in RTA comes from interpretation.
 
-Fonte original do dataset:  
-https://huggingface.co/datasets/Anthropic/AnthropicInterviewer
+### Classification of interviews
 
-Página da pesquisa:  
-https://www.anthropic.com/research/anthropic-interviewer
+The authors classified each interview, in joint discussion, according to the participant's overall evaluation of generative AI, regardless of how often they used it:
 
-## Observação ética
+- **Optimistic:** AI framed predominantly as a support that expands creative capacity and productivity, with risks seen as manageable.
+- **Pessimistic:** a predominantly critical evaluation, foregrounding risks to authorship, authenticity, autonomy and professional value.
+- **Ambivalent:** favourable and unfavourable evaluations coexisting without a clear predominance.
 
-Este repositório **não redistribui as entrevistas completas** nem o corpus bruto. Essa decisão segue o princípio de minimização de risco, pois entrevistas qualitativas podem conter detalhes profissionais, biográficos ou contextuais que aumentam a possibilidade de reidentificação dos participantes.
+Divergent readings were resolved by consensus in these discussions. Each interview was also described along five dimensions (perception of AI, frequency of use, type of support, affective tone and primary ethical tension), summarised by group in `tabela_comparativa_otimistas_pessimistas.csv`.
 
-Os arquivos publicados são derivados analíticos e devem ser usados apenas para fins de rastreabilidade metodológica.
+| Orientation | Interviews |
+|---|---|
+| Optimistic | 83 (66.4%) |
+| Pessimistic | 28 (22.4%) |
+| Ambivalent | 14 (11.2%) |
+| **Total** | **125** |
 
-Não devem ser publicados neste repositório:
+### Ethics
 
-- transcrições completas;
-- excertos longos dos participantes;
-- dados brutos do corpus;
-- metadados profissionais ou biográficos específicos;
-- combinações de informações que possam tornar participantes identificáveis.
+The AnthropicInterviewer transcripts are public and were released with participants' informed consent (Handa et al., 2025). Even so, rich qualitative interviews can enable re-identification when combined with other sources (Li, 2026). Following a risk-minimisation principle, this repository publishes **only analytical derivatives**: no transcripts, no long excerpts, and no combinations of professional or biographical details. The `.gitignore` blocks raw data files. To access the original corpus, see [`data/raw/README_source.md`](data/raw/README_source.md).
 
-## Método
-
-O estudo utiliza **Análise Temática Reflexiva (RTA)**, conforme Braun e Clarke.
-
-A RTA entende os temas como construções interpretativas produzidas ativamente pela pesquisadora, e não como categorias que simplesmente “emergem” dos dados.
-
-A análise foi organizada em seis fases:
-
-1. **Familiarização intensiva com o corpus**  
-   Leitura panorâmica das entrevistas e produção de memos iniciais.
-
-2. **Codificação inicial**  
-   Codificação sistemática de blocos de significado, com preferência por códigos em gerúndio para capturar práticas em ação.
-
-3. **Construção de temas candidatos**  
-   Agrupamento interpretativo dos códigos em padrões mais amplos de sentido.
-
-4. **Revisão dos temas**  
-   Teste dos temas em relação aos excertos originais, aos códigos e ao corpus como um todo.
-
-5. **Definição e nomeação dos temas**  
-   Refinamento do tema central, do eixo comparativo e dos subtemas finais.
-
-6. **Redação analítica**  
-   Construção da narrativa temática, articulando interpretação, evidências e diálogo com a literatura.
-
-## Tema central, eixo comparativo e subtemas
-
-**Tema central:**  
-Percepções éticas sobre o uso da IA generativa no trabalho criativo.
-
-**Eixo comparativo:**  
-Visões otimistas e pessimistas sobre a IA.
-
-**Subtemas finais:**
-
-1. IA como apoio ao trabalho criativo;
-2. autoria e autenticidade em risco;
-3. controle humano sobre a IA;
-4. confiança limitada nas respostas da IA;
-5. medo de substituição e desvalorização profissional.
-
-## Estrutura do repositório
-
-## Estrutura do repositório
+### Repository structure
 
 ```text
 anthropic-interviewer-creatives-rta/
-├── .gitignore
-├── LICENSE.md
 ├── README.md
+├── CITATION.cff
+├── LICENSE.md
+├── .gitignore
 ├── data/
-│   ├── processed/
-│   │   ├── livro_codigos_inicial.xlsx
-│   │   ├── mapa_analitico_refinado.xlsx
-│   │   ├── matriz_codigos_temas_creatives.xlsx
-│   │   ├── matriz_fusao_rebaixamento_temas.xlsx
-│   │   └── sintese_subtemas_finais.xlsx
-│   └── raw/
-│       └── README_source.md
-└── paper/
-    ├── main.tex
-    └── references.bib
+│   ├── raw/
+│   │   └── README_source.md      # source of the corpus (not redistributed)
+│   └── processed/                # RTA audit trail (5 .xlsx + 1 .csv)
+└── paper/                        # article, once its publication allows it
 ```
 
-### Descrição dos diretórios
+### How to cite
 
-| Diretório/arquivo           | Descrição                                                                                                         |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `.gitignore`                | Define arquivos e pastas que não devem ser enviados ao GitHub, especialmente dados brutos e arquivos temporários. |
-| `LICENSE.md`                | Informa a licença de uso do repositório.                                                                          |
-| `README.md`                 | Apresenta o objetivo do projeto, método, corpus e estrutura do repositório.                                       |
-| `data/raw/README_source.md` | Documenta a origem do corpus bruto sem redistribuir as entrevistas completas.                                     |
-| `data/processed/`           | Contém arquivos derivados da análise, usados para rastreabilidade metodológica.                                   |
-| `paper/main.tex`            | Arquivo principal do artigo em LaTeX.                                                                             |
-| `paper/references.bib`      | Arquivo BibTeX com as referências usadas no artigo.                                                               |
+Use [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button).
 
-```
-```
+### License
 
+The files in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The original corpus is not redistributed here and remains subject to the terms of its source.
 
+---
 
+## Português
 
-## Arquivos de rastreabilidade
+Este repositório é a trilha de auditoria metodológica do artigo:
 
-| Arquivo | Função |
+> Barreira, R.; Santos, R.; Fernandes, A. A. *Threat or Tool? A Qualitative Study on the Perception of Creative Workers Regarding Automation and Intellectual Property.* Programa de Pós-Graduação em Informática (PPGI), UNIRIO, 2026.
+
+Ele documenta como a **Análise Temática Reflexiva (RTA)** (Braun e Clarke) partiu das entrevistas e chegou aos códigos, aos temas candidatos, aos temas revisados e aos cinco subtemas finais. **As transcrições das entrevistas não são redistribuídas** (ver [Ética](#ética)).
+
+### O estudo em resumo
+
+| | |
 |---|---|
-| `livro_codigos_inicial.csv` | Documenta códigos iniciais, definições operacionais e critérios de uso. |
-| `matriz_codigos_temas_creatives.csv` | Mostra a relação entre códigos iniciais e temas candidatos. |
-| `mapa_analitico_refinado.csv` | Apresenta tema central, eixo comparativo e subtemas após revisão. |
-| `matriz_fusao_rebaixamento_temas.csv` | Registra decisões de fusão, rebaixamento e refinamento dos temas. |
-| `sintese_subtemas_finais.csv` | Resume os subtemas finais e sua função interpretativa no artigo. |
+| **Pergunta de pesquisa** | Como profissionais criativos com visões otimistas e pessimistas divergem na percepção das tensões éticas do uso da IA generativa no trabalho criativo? |
+| **Corpus** | Recorte *creatives* da base pública [AnthropicInterviewer](https://huggingface.co/datasets/Anthropic/AnthropicInterviewer) (Handa et al., 2025): 125 entrevistas |
+| **Método** | Análise Temática Reflexiva, paradigma qualitativo "Big Q", seis fases recursivas |
+| **Tema central** | Percepções éticas sobre o uso da IA generativa no trabalho criativo |
+| **Eixo comparativo** | Visões otimistas, pessimistas e ambivalentes sobre a IA |
 
-## Rigor e reflexividade
+**Subtemas finais**
 
-Este estudo não utiliza métricas de concordância intercodificador, como índice Kappa, porque a RTA não se fundamenta em uma lógica positivista de replicação mecânica dos códigos.
+1. S1 — IA como apoio ao trabalho criativo
+2. S2 — Autoria e autenticidade em risco
+3. S3 — Controle humano sobre a IA
+4. S4 — Confiança limitada nas respostas da IA
+5. S5 — Medo de substituição e desvalorização profissional
 
-O rigor é sustentado por:
+### Trilha de auditoria: fase da RTA → arquivo
 
-- familiarização intensiva com o corpus;
-- produção de memos;
-- documentação das decisões analíticas;
-- construção de uma trilha de auditoria;
-- revisão dos temas em relação ao corpus;
-- explicitação da postura interpretativa da pesquisadora;
-- atenção ética à anonimização e à minimização de risco.
+Todos os arquivos estão em `data/processed/`.
 
-## Limitações
+| Fase da RTA | Arquivo | O que registra |
+|---|---|---|
+| Grupos de comparação | `tabela_comparativa_otimistas_pessimistas.csv` | Número de entrevistas otimistas, pessimistas e ambivalentes em cada categoria de cinco dimensões descritivas (separado por ponto e vírgula) |
+| 2. Codificação inicial | `livro_codigos_inicial.xlsx` | 20 códigos iniciais, cada um com definição operacional, família provisória, tensão ética relacionada e orientação sugerida (otimista, pessimista, ambivalente ou neutra) |
+| 3. Temas candidatos | `matriz_codigos_temas_creatives.xlsx` | Liga cada código aos temas candidatos T1 a T7 (papel principal ou secundário), com contagens descritivas de ocorrências e de entrevistas distintas, no total e por orientação da entrevista |
+| 4. Revisão dos temas | `matriz_fusao_rebaixamento_temas.xlsx` | Decisão sobre cada tema candidato T0 a T7 (mantido, fundido, dividido ou rebaixado) e sua justificativa |
+| 4. Mapa temático refinado | `mapa_analitico_refinado.xlsx` | Tema central, eixo comparativo e subtemas após a revisão |
+| 5. Definição e nomeação | `sintese_subtemas_finais.xlsx` | Subtemas finais, tipo analítico, crença latente subjacente e função na narrativa |
 
-O estudo utiliza um corpus produzido por entrevistas conduzidas por um sistema automatizado de IA. Essa característica oferece escala e padronização, mas pode limitar dimensões intersubjetivas próprias de entrevistas qualitativas conduzidas por pesquisadores humanos.
+As contagens da matriz códigos × temas são **descritivas**: ajudam a localizar padrões no corpus, mas não medem a importância de um tema, que na RTA vem da interpretação.
 
-Além disso, a publicação de derivados analíticos exige cautela, pois bases qualitativas ricas podem conter informações que facilitem reidentificação quando combinadas com outras fontes públicas.
+### Classificação das entrevistas
 
-## Referências principais
+Os autores classificaram cada entrevista, em discussão conjunta, segundo a avaliação geral que o participante faz da IA generativa, independentemente da frequência de uso:
 
-As referências centrais do artigo incluem:
+- **Otimista:** IA vista predominantemente como apoio que amplia a capacidade criativa e a produtividade, com riscos considerados administráveis.
+- **Pessimista:** avaliação predominantemente crítica, com destaque para os riscos à autoria, à autenticidade, à autonomia e à valorização profissional.
+- **Ambivalente:** avaliações favoráveis e desfavoráveis coexistem, sem orientação claramente predominante.
 
-- Braun & Clarke (2006, 2019, 2021), para Análise Temática Reflexiva;
-- AnthropicInterviewer, para o corpus empírico;
-- Kyi et al. (2025) e Caramiaux et al. (2025), para IA generativa no trabalho criativo;
-- Samuelson (2023) e Lemley & Casey (2021), para direitos autorais e IA;
-- Gillespie (2014) e Seaver (2017), para estudos críticos de algoritmos;
-- Bender et al. (2021), para riscos e limites de modelos de linguagem;
-- Suchman (1995) e Star & Strauss (1999), para trabalho visível/invisível;
-- Li (2026), para risco de reidentificação no AnthropicInterviewer Dataset.
+Leituras divergentes foram resolvidas por consenso nessas discussões. Cada entrevista também foi descrita em cinco dimensões (percepção da IA, frequência de uso, tipo de apoio, tom afetivo e tensão ética primária), resumidas por grupo em `tabela_comparativa_otimistas_pessimistas.csv`.
 
-## Como citar este repositório
+| Orientação | Entrevistas |
+|---|---|
+| Otimista | 83 (66,4%) |
+| Pessimista | 28 (22,4%) |
+| Ambivalente | 14 (11,2%) |
+| **Total** | **125** |
 
-Use o arquivo `CITATION.cff`, quando disponível. Na ausência dele, cite como:
+### Ética
 
-> Santos, Renata; Barreira, Renato; Fernandes, Antônio Augusto. *Percepções éticas sobre o uso da IA generativa no trabalho criativo*. GitHub, 2026..
-```
+As transcrições do AnthropicInterviewer são públicas e foram liberadas com consentimento informado dos participantes (Handa et al., 2025). Ainda assim, entrevistas qualitativas ricas podem permitir a reidentificação quando combinadas com outras fontes (Li, 2026). Seguindo o princípio de minimização de risco, este repositório publica **apenas derivados analíticos**: nenhuma transcrição, nenhum excerto longo e nenhuma combinação de detalhes profissionais ou biográficos. O `.gitignore` bloqueia arquivos de dados brutos. Para acessar o corpus original, veja [`data/raw/README_source.md`](data/raw/README_source.md).
 
-## Licença
-
-Creative Commons Attribution 4.0 International (CC BY 4.0)
-
-
-Para scripts, uma opção simples é:
+### Estrutura do repositório
 
 ```text
-MIT License
+anthropic-interviewer-creatives-rta/
+├── README.md
+├── CITATION.cff
+├── LICENSE.md
+├── .gitignore
+├── data/
+│   ├── raw/
+│   │   └── README_source.md      # origem do corpus (não redistribuído)
+│   └── processed/                # trilha de auditoria da RTA (5 .xlsx + 1 .csv)
+└── paper/                        # artigo, quando a publicação permitir
 ```
 
-O corpus original não é redistribuído neste repositório e permanece sujeito aos termos da fonte original.
+### Como citar
+
+Use o [`CITATION.cff`](CITATION.cff) (botão "Cite this repository" do GitHub).
+
+### Licença
+
+Os arquivos deste repositório estão sob a licença [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). O corpus original não é redistribuído aqui e continua sujeito aos termos da fonte.
